@@ -8,7 +8,7 @@
 
 import ddf.minim.*;
 
-final int COUNT = 150;
+final int COUNT = 150; // Back to original count
 
 float[] pt;
 int[] style;
@@ -46,31 +46,31 @@ void setup() {
     pt[index++] = random(TAU); // Random X axis rotation
     pt[index++] = random(TAU); // Random Y axis rotation
 
-    pt[index++] = random(60,80); // Short to quarter-circle arcs
-    if (random(100) > 90) {
-      pt[index] = floor(random(8,27)) * 10;
+    pt[index++] = random(45,120); // Moderate arc length range
+    if (random(100) > 85) {
+      pt[index] = floor(random(8,30)) * 10; // Some longer arcs but not extreme
     }
 
-    pt[index++] = int(random(2,50)*5); // Radius. Space them out nicely
+    pt[index++] = int(random(2,60)*4); // Balanced size range
 
-    pt[index++] = random(4,32); // Width of band
+    pt[index++] = random(1,25); // Narrower band widths
     if (random(100) > 90) {
-      pt[index] = random(40,60); // Width of band
+      pt[index] = random(30,45); // Some slightly thicker bands but still narrow
     }
 
-    pt[index++] = radians(random(8,25)) / 4; // More dramatic swirling by default
+    pt[index++] = radians(random(8,20)) / random(4,7); // Balanced swirling speed
 
-    // Vivid royal purple and pink color scheme
+    // Less white, more purple and pink focused
     float prob = random(100);
-    if (prob < 40) {
+    if (prob < 50) {
       // Royal purple to deep purple blend
-      style[i*2] = colorBlended(random(1), 102,51,153, 75,0,130, 220);
-    } else if (prob < 80) {
+      style[i*2] = colorBlended(random(1), 102,51,153, 75,0,130, random(200,240));
+    } else if (prob < 90) {
       // Hot pink to magenta blend
-      style[i*2] = colorBlended(random(1), 255,20,147, 255,0,255, 220);
+      style[i*2] = colorBlended(random(1), 255,20,147, 255,0,255, random(200,240));
     } else {
-      // Pure white accent
-      style[i*2] = color(255,255,255, 240);
+      // Pure white accent - much less frequent
+      style[i*2] = color(255,255,255, random(220,255));
     }
 
     style[i*2+1] = floor(random(100)) % 3;
@@ -90,21 +90,10 @@ void draw() {
   rotateX(PI / 6);
   rotateY(PI / 6);
   
-  // Only scale when there's actual sound detected
+  // Only scale when there's actual sound detected - moderate growth
   if (soundLevel > 0) {
-    float audioScale = 1.0 + soundLevel * 0.1;
+    float audioScale = 1.0 + soundLevel * 0.15;
     scale(audioScale);
-  }
-  
-  // Debug display
-  fill(255);
-  textSize(12);
-  text("Sound Level: " + nf(soundLevel, 1, 3), 10, 20);
-  if (flashIntensity > 0) {
-    text("FLASH: " + nf(flashIntensity, 1, 3), 10, 35);
-  }
-  if (in == null) {
-    text("No audio input", 10, 50);
   }
 
   int index = 0;
@@ -147,7 +136,7 @@ void draw() {
       arc(0, 0, pt[index++], pt[index++], pt[index++]);
     }
 
-    // More dramatic rotation increments for better swirling
+    // Balanced rotation increments
     pt[index-5] += pt[index] / 8;
     pt[index-4] += pt[index++] / 16;
 
